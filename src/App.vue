@@ -11,7 +11,7 @@ import Header from './components/Header.vue';
 </template>
 
 <style>
-/* Viteのデフォルトスタイルをリセット */
+
 body {
   display: block;
   place-items: unset;
