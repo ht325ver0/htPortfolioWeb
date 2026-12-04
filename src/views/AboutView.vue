@@ -1,6 +1,23 @@
 <script setup lang="ts">
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+
+import {
+  siReact,
+  siFirebase,
+  siSupabase,
+  siFlutter,
+  siVuedotjs,
+} from 'simple-icons'
+
+const skills = [
+  { name: 'React', path: siReact.path },
+  { name: 'Firebase', path: siFirebase.path },
+  { name: 'Supabase', path: siSupabase.path },
+  { name: 'Flutter', path: siFlutter.path },
+  { name: 'Vue', path: siVuedotjs.path },
+]
 
 </script>
 
@@ -43,6 +60,21 @@ import { Button } from '@/components/ui/button'
                 <strong class="font-bold">Name:</strong> ht325
                 </p>
                 <p class="mt-2 text-xl text-gray-500">B4 Student</p>
+                <h1 class="font-bold"> Skils : </h1>
+                <div class="flex flex-wrap gap-2">
+                <Badge
+                    v-for="skill in skills"
+                        :key="skill.name"
+                        variant="outline"
+                        class="h-10 gap-2 rounded-full size-xl px-3 text-lg [&>svg]:size-6"
+                >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path :d="skill.path" />
+                    </svg>
+                    {{ skill.name }}
+                </Badge>
+            </div>
+
             </div>
         </main>
   </div>
