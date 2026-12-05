@@ -1,6 +1,110 @@
 <script setup lang="ts">
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+
+import {
+  siReact,
+  siFirebase,
+  siSupabase,
+  siFlutter,
+  siVuedotjs,
+} from 'simple-icons'
+
+const skills = [
+  { name: 'React', path: siReact.path },
+  { name: 'Firebase', path: siFirebase.path },
+  { name: 'Supabase', path: siSupabase.path },
+  { name: 'Flutter', path: siFlutter.path },
+  { name: 'Vue', path: siVuedotjs.path },
+]
+
+
 </script>
 
+<style scoped>
+.skill-badge {
+  height: clamp(28px, 21px + 1.85vw, 40px);
+  font-size: clamp(12px, 9px + 0.9vw, 18px);
+  padding-inline: 0.75em;
+}
+
+.skill-badge > svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.github-button {
+  height: clamp(44px, 30px + 3.4vw, 64px);
+  min-width: clamp(120px, 95px + 6.5vw, 160px);
+  width: fit-content;
+  gap: clamp(8px, 5px + 0.8vw, 12px);
+  font-size: clamp(16px, 11px + 1.3vw, 24px);
+  padding-inline: 0.25em;
+}
+
+.github-button > img {
+  width: clamp(32px, 17px + 3.9vw, 56px);
+  height: auto;
+}
+</style>
+
 <template>
-    <h1>About View</h1>
+  <div class="min-h-screen bg-gray-100">
+    <header class="bg-white px-8 py-30">
+      <h1 class="text-xl">About Me</h1>
+    </header>
+
+        <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
+            <div class="md:col-start-1 md:row-start-1">
+                <Avatar class="size-50 rounded-none">
+                    <AvatarImage
+                        src="https://github.com/shadcn.png"
+                        alt="プロフィール画像"
+                        class="rounded-none object-cover"
+                    />
+                    <AvatarFallback class="rounded-none">HT</AvatarFallback>
+                </Avatar>
+                <div class="h-10 shrink-0" aria-hidden="true"></div>
+            </div>
+            <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2">
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
+                    <strong class="font-bold">Name:</strong> <span class="font-normal">ht325</span>
+                </p>
+                <p class="mt-2 text-[length:clamp(0.875rem,0.65rem_+_1vw,1.25rem)] text-gray-500">B4 Student</p>
+                <div class="h-30 shrink-0" aria-hidden="true"></div>
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]"> Skils : </p>
+                <div class="flex flex-wrap gap-2">
+                    <Badge
+                        v-for="skill in skills"
+                            :key="skill.name"
+                            variant="outline"
+                            class="skill-badge gap-2 rounded-full">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path :d="skill.path" />
+                        </svg>
+                        {{ skill.name }}
+                    </Badge>
+                </div>
+
+            </div>
+            <div class="md:col-start-1 md:row-start-2">
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
+                    Links
+                </p>
+                <Button
+                    as-child
+                    variant="ghost"
+                    class="github-button mt-4 rounded-full bg-transparent transition-colors duration-150 hover:bg-black/5"
+                >
+                    <a href="https://github.com/ht325ver0">
+                        <img src="/github.svg" alt="" class="shrink-0" />
+                        <span>GitHub</span>
+                    </a>
+                </Button>
+                <div class="h-30 shrink-0" aria-hidden="true"></div>
+            </div>
+
+
+        </main>
+  </div>
 </template>
