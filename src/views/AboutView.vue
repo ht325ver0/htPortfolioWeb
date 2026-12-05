@@ -50,12 +50,12 @@ const skills = [
 
 <template>
   <div class="min-h-screen bg-gray-100">
-    <header class="bg-white px-8 py-10">
+    <header class="bg-white px-8 py-30">
       <h1 class="text-xl">About Me</h1>
     </header>
 
-        <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14">
-            <div>
+        <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
+            <div class="md:col-start-1 md:row-start-1">
                 <Avatar class="size-50 rounded-none">
                     <AvatarImage
                         src="https://github.com/shadcn.png"
@@ -65,24 +65,8 @@ const skills = [
                     <AvatarFallback class="rounded-none">HT</AvatarFallback>
                 </Avatar>
                 <div class="h-10 shrink-0" aria-hidden="true"></div>
-                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
-                    Links
-                </p>
-
-                <Button
-                    as-child
-                    variant="ghost"
-                    class="github-button mt-4 rounded-full bg-transparent transition-colors duration-150 hover:bg-black/5"
-                >
-                    <a href="https://github.com/ht325ver0">
-                        <img src="/github.svg" alt="" class="shrink-0" />
-                        <span>GitHub</span>
-                    </a>
-                </Button>
-                <div class="h-30 shrink-0" aria-hidden="true"></div>
             </div>
-
-            <div>
+            <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2">
                 <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
                     <strong class="font-bold">Name:</strong> <span class="font-normal">ht325</span>
                 </p>
@@ -103,6 +87,24 @@ const skills = [
                 </div>
 
             </div>
+            <div class="md:col-start-1 md:row-start-2">
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
+                    Links
+                </p>
+                <Button
+                    as-child
+                    variant="ghost"
+                    class="github-button mt-4 rounded-full bg-transparent transition-colors duration-150 hover:bg-black/5"
+                >
+                    <a href="https://github.com/ht325ver0">
+                        <img src="/github.svg" alt="" class="shrink-0" />
+                        <span>GitHub</span>
+                    </a>
+                </Button>
+                <div class="h-30 shrink-0" aria-hidden="true"></div>
+            </div>
+
+
         </main>
   </div>
 </template>
