@@ -17,6 +17,12 @@ const routes = [
         name: 'about',
         component: () => import('../views/AboutView.vue')
 
+    },
+    {
+        path: '/content',
+        name: 'content',
+        component: () => import('../views/ContentView.vue')
+
     }
 ]
 
