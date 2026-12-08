@@ -68,6 +68,10 @@ watchOnce(api, (api) => {
 <template>
     <div class="w-full px-4 pb-12 pt-8 sm:px-8 lg:px-12">
     <header class="pt-16 pb-10 sm:pt-20">
+        <Button type="button" variant="ghost" class="mb-4 gap-2 text-[25px]" @click="$router.back()">
+        <span aria-hidden="true">←</span>
+            Back
+        </Button>
         <h1 class="content-heading font-semibold">{{ title }}</h1>
         <div class="mt-6 flex flex-wrap gap-3">
             <Badge
