@@ -13,17 +13,21 @@ const navItems = [
 
 
 <template>
-    <header class="flex items-center gap-4 p-4 w-full sticky top-0 bg-white/50 backdrop-blur-md h-15">
-        <h2 class="text-3xl font-bold mr-auto">
-            Portfolio
-        </h2>
-        <template v-for="(item, index) in navItems" :key="item.name" >
-            <Button asChild variant="ghost" size="lg" >
-                <router-link :to="item.url">
-                    {{ item.name }}
-                </router-link>
-            </Button>
-            <Separator v-if="index < navItems.length - 1" orientation="vertical" />
-        </template>
+    <header
+        class="sticky top-0 flex h-15 w-full items-center gap-4 bg-white/50 p-4
+            backdrop-blur-md max-sm:gap-1 max-sm:px-3"
+    >
+    <h2 class="mr-auto text-3xl font-bold max-sm:text-xl">Portfolio</h2>
+
+    <template v-for="(item, index) in navItems" :key="item.name">
+        <Button as-child variant="ghost" size="lg" class="max-sm:px-2 max-sm:text-xs">
+            <router-link :to="item.url">{{ item.name }}</router-link>
+        </Button>
+        <Separator
+            v-if="index < navItems.length - 1"
+            orientation="vertical"
+            class="max-sm:hidden"
+        />
+    </template>
     </header>
 </template>
