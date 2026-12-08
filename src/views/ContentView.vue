@@ -18,6 +18,10 @@ import {
   siVuedotjs,
 } from 'simple-icons'
 
+import type { CarouselApi } from '@/components/ui/carousel'
+import { watchOnce } from '@vueuse/core'
+import { ref } from 'vue'
+
 interface ContentProps {
   title?: string
   description?: string
@@ -38,8 +42,25 @@ const props = withDefaults(defineProps<ContentProps>(), {
     imageUrls: () => [
             'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
             'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
+            'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
 ],
   imageAlt: 'Product Image',
+})
+
+const api = ref<CarouselApi>()
+const totalCount = ref(0)
+const current = ref(0)
+function setApi(val: CarouselApi) {
+  api.value = val
+}
+watchOnce(api, (api) => {
+  if (!api)
+    return
+  totalCount.value = api.scrollSnapList().length
+  current.value = api.selectedScrollSnap() + 1
+  api.on('select', () => {
+    current.value = api.selectedScrollSnap() + 1
+  })
 })
 
 </script>
@@ -47,7 +68,7 @@ const props = withDefaults(defineProps<ContentProps>(), {
 <template>
     <div class="w-full px-4 pb-12 pt-8 sm:px-8 lg:px-12">
     <header class="pt-16 pb-10 sm:pt-20">
-        <h1 class="content-heading font-semibold">About Me</h1>
+        <h1 class="content-heading font-semibold">{{ title }}</h1>
         <div class="mt-6 flex flex-wrap gap-3">
             <Badge
                 v-for="skill in skills"
@@ -64,12 +85,14 @@ const props = withDefaults(defineProps<ContentProps>(), {
     </header>
 
     <main class="mx-auto grid w-full items-start gap-4">
-        <div class="mt-8 flex w-full justify-center">
-        <Carousel class="mx-auto w-full max-w-[320px] sm:max-w-none">
+        <div class="mt-8 w-full">
+        <Carousel :opts="{ loop: true }" class="mx-auto w-full max-w-[320px] sm:max-w-none" @init-api="setApi">
             <CarouselContent>
             <CarouselItem
             v-for="(imageUrl, index) in imageUrls"
             :key="index"
+            class="md:basis-1/2 lg:basis-7/10"
+
             >
                 <div class="h-[400px] overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
                 <img
@@ -78,17 +101,36 @@ const props = withDefaults(defineProps<ContentProps>(), {
                     class="block h-full w-full object-contain"
                 />
                 </div>
+
             </CarouselItem>
             </CarouselContent>
             <CarouselPrevious class="left-3 size-10" />
             <CarouselNext class="right-3 size-10" />
         </Carousel>
+        <div class="mt-2 flex justify-center">
+            <button
+                v-for="page in totalCount"
+                :key="page"
+                type="button"
+                class="grid size-8 place-items-center rounded-full"
+                :aria-label="`${page}ページ目を表示`"
+                :aria-current="current === page ? 'true' : undefined"
+                @click="api?.scrollTo(page - 1)"
+            >
+                <span
+                    class="size-2 rounded-full"
+                    :class="current === page ? 'bg-gray-900' : 'bg-gray-300'"
+                ></span>
+            </button>
+        </div>
     </div>
-
-      <h2 class="mt-6 text-2xl font-semibold sm:text-3xl">{{ title }}</h2>
-      <p class="mt-3 text-lg leading-relaxed break-words">{{ description }}</p>
+        <p class="mx-auto mt-3 w-full max-w-[320px] break-words text-lg leading-relaxed
+            sm:max-w-none md:w-1/2 lg:w-7/10"
+        >
+            {{ description }}
+        </p>
     </main>
-  </div>
+    </div>
 </template>
 
 <style scoped>
