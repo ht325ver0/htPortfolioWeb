@@ -30,22 +30,27 @@
         bottom-0
         left-0
         right-0
-        top-[50%]
+        min-h-1/2
+        max-h-full
+        overflow-hidden
+        gap-2
+        py-4
         bg-white/50 
         backdrop-blur-md 
         opacity-0 
         transition-opacity 
         duration-300 
-        group-hover:opacity-100"
+        group-hover:opacity-100
+        [@media(hover:none)]:opacity-100"
     >
-        <CardHeader>
-            <CardTitle class="text-3xl">{{ title }}</CardTitle>
+        <CardHeader class="min-h-0 min-w-0 overflow-hidden px-4">
+            <CardTitle class="line-clamp-2 break-words text-xl lg:text-3xl">{{ title }}</CardTitle>
             <div class="flex w-full flex-wrap gap-2">
                 <Badge
                     v-for="item in tags"
                     :key="item"
                     variant="outline"
-                    class="h-7 gap-2 rounded-full px-3 text-sm [&>svg]:size-4"
+                    class="h-7 gap-2 rounded-full px-3 text-sm [&>svg]:size-4 "
                 >
                     <svg
                         v-if="techIcons.has(item)"
@@ -60,8 +65,10 @@
                 </Badge>
             </div>
             </CardHeader>
-            <CardFooter>
-                <p>{{description}}</p>
+            <CardFooter class="min-w-0 shrink-0 px-4">
+                <p class="line-clamp-2 w-full min-w-0 break-words text-base leading-5" :title="description">
+                    {{ description }}
+                </p>
             </CardFooter>
     </Card>
   </AspectRatio>

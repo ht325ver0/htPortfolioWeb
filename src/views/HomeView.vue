@@ -39,7 +39,7 @@ import { products } from '@/data/products'
     <header class="bg-white px-8 py-30">
         <h1>About the Work</h1>
     </header>
-        <div class="grid grid-cols-3 gap-x-6 gap-y-20 py-10 px-20">
+        <div class="grid grid-cols-1 gap-x-6 gap-y-20 px-4 py-10 lg:grid-cols-3 lg:px-20">
             <ProductCard
                 v-for="(product, index) in products"
                 :key="index"
