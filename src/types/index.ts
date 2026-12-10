@@ -4,6 +4,7 @@ export interface Skill {
 }
 
 export interface ProductCardProps {
+  slug: string
   title?: string
   description?: string
   tags?: string[]
@@ -12,11 +13,7 @@ export interface ProductCardProps {
 }
 
 export interface ContentProps {
-  title?: string
-  description?: string
-  skills?: Skill[]
-  imageUrls?: string[]
-  imageAlt?: string
+  slug: string
 }
 
 export interface NavigationItem {
