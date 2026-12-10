@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { NavigationItem } from '@/types'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 
 
-const navItems = [
+const navItems: NavigationItem[] = [
 //   { name: 'Home', url: '/' },
 //   { name: 'History', url: '/history' },
 //   { name: 'About Me', url: '/about' },

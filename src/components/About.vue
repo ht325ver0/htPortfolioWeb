@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Skill } from '@/types'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -11,7 +12,7 @@ import {
   siVuedotjs,
 } from 'simple-icons'
 
-const skills = [
+const skills: Skill[] = [
   { name: 'React', path: siReact.path },
   { name: 'Firebase', path: siFirebase.path },
   { name: 'Supabase', path: siSupabase.path },

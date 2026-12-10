@@ -19,16 +19,10 @@ import {
 } from 'simple-icons'
 
 import type { CarouselApi } from '@/components/ui/carousel'
+import type { ContentProps } from '@/types'
 import { watchOnce } from '@vueuse/core'
 import { ref } from 'vue'
 
-interface ContentProps {
-  title?: string
-  description?: string
-  skills?: { name: string; path: string; }[]
-  imageUrls?: string[]
-  imageAlt?: string
-}
 const props = withDefaults(defineProps<ContentProps>(), {
     title: 'Content Title',
     description: 'Card Description.............................................................',

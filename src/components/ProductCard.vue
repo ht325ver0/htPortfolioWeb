@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ProductCardProps } from '@/types'
 import { getTechColor } from '@/lib/constants'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import {
@@ -14,15 +15,7 @@ import {
     TagsInputItemText } 
 from '@/components/ui/tags-input'
 
-interface Props {
-  title?: string
-  description?: string
-  tags?: string[]
-  imageUrl?: string
-  imageAlt?: string
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ProductCardProps>(), {
   title: 'Card Title',
   description: 'Card Description',
   tags: () => ['Vue', 'TypeScript'],
