@@ -58,7 +58,7 @@ const skills = [
             <div class="md:col-start-1 md:row-start-1">
                 <Avatar class="size-50 rounded-none">
                     <AvatarImage
-                        src="https://github.com/shadcn.png"
+                        src="/ht_icon.jpg"
                         alt="プロフィール画像"
                         class="rounded-none object-cover"
                     />

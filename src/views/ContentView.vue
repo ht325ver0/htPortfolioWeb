@@ -43,25 +43,25 @@ const props = withDefaults(defineProps<ContentProps>(), {
             'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
             'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
             'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
-],
-  imageAlt: 'Product Image',
-})
+    ],
+    imageAlt: 'Product Image',
+    })
 
-const api = ref<CarouselApi>()
-const totalCount = ref(0)
-const current = ref(0)
-function setApi(val: CarouselApi) {
-  api.value = val
-}
-watchOnce(api, (api) => {
-  if (!api)
-    return
-  totalCount.value = api.scrollSnapList().length
-  current.value = api.selectedScrollSnap() + 1
-  api.on('select', () => {
+    const api = ref<CarouselApi>()
+    const totalCount = ref(0)
+    const current = ref(0)
+    function setApi(val: CarouselApi) {
+    api.value = val
+    }
+    watchOnce(api, (api) => {
+    if (!api)
+        return
+    totalCount.value = api.scrollSnapList().length
     current.value = api.selectedScrollSnap() + 1
-  })
-})
+    api.on('select', () => {
+        current.value = api.selectedScrollSnap() + 1
+    })
+    })
 
 </script>
 
