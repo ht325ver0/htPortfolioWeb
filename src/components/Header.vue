@@ -4,9 +4,9 @@ import { Separator } from '@/components/ui/separator'
 
 
 const navItems = [
-  { name: 'Home', url: '/' },
-  { name: 'History', url: '/history' },
-  { name: 'About Me', url: '/about' },
+//   { name: 'Home', url: '/' },
+//   { name: 'History', url: '/history' },
+//   { name: 'About Me', url: '/about' },
 ]
 
 </script>

@@ -12,12 +12,12 @@ const routes = [
         name: 'history',
         component: () => import('../views/HistoryView.vue')
     },
-    {
-        path: '/about',
-        name: 'about',
-        component: () => import('../views/AboutView.vue')
+    // {
+    //     path: '/about',
+    //     name: 'about',
+    //     component: () => import('../views/About.vue/index.js')
 
-    },
+    // },
     {
         path: '/content',
         name: 'content',

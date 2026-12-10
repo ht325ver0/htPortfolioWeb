@@ -49,10 +49,11 @@ const skills = [
 </style>
 
 <template>
-  <div class="min-h-screen bg-gray-100">
-    <header class="bg-white px-8 py-30">
+  <div class="
+  bg-gray-100">
+    <!-- <header class="bg-white px-8 py-30">
       <h1 class="text-xl">About Me</h1>
-    </header>
+    </header> -->
 
         <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
             <div class="md:col-start-1 md:row-start-1">
