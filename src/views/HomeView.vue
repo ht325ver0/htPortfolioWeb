@@ -3,6 +3,7 @@ import ProductCard from '../components/ProductCard.vue'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import About from '@/components/About.vue';
 
+import { products } from '@/data/products'
 
 </script>
 
@@ -39,6 +40,11 @@ import About from '@/components/About.vue';
         <h1>About the Work</h1>
     </header>
         <div class="grid grid-cols-3 gap-x-6 gap-y-20 py-10 px-20">
-            <ProductCard v-for="n in 8" :key="n" class="w-full" />
+            <ProductCard
+                v-for="(product, index) in products"
+                :key="index"
+                v-bind="product"
+                class="w-full"
+            />
         </div>
 </template>

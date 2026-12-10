@@ -1,34 +1,29 @@
 <script setup lang="ts">
-import type { ProductCardProps } from '@/types'
-import { getTechColor } from '@/lib/constants'
-import { AspectRatio } from '@/components/ui/aspect-ratio'
-import {
-  Card,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+  import type { ProductCardProps } from '@/types'
+  import { techIcons } from '@/data/techIcons'
+  import { AspectRatio } from '@/components/ui/aspect-ratio'
+  import {
+    Card,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+  } from '@/components/ui/card'
+  import { Badge } from '@/components/ui/badge'
 
-import { 
-    TagsInput, 
-    TagsInputItem, 
-    TagsInputItemText } 
-from '@/components/ui/tags-input'
-
-const props = withDefaults(defineProps<ProductCardProps>(), {
-  title: 'Card Title',
-  description: 'Card Description',
-  tags: () => ['Vue', 'TypeScript'],
-  imageUrl: 'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
-  imageAlt: 'Product Image',
-})
+  const props = withDefaults(defineProps<ProductCardProps>(), {
+    title: 'Card Title',
+    description: 'Card Description',
+    tags: () => ['Vue', 'TypeScript'],
+    imageUrl: () => ['https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80'],
+    imageAlt: () => ['Product Image'],
+  })
 </script>
 
 <template>
   <AspectRatio :ratio="13 / 9" class="bg-muted rounded-lg group">
     <img
-      :src="imageUrl"
-      :alt="imageAlt"
+      :src=imageUrl[0]
+      :alt=imageAlt[0]
       class="h-full w-full rounded-lg object-cover dark:brightness-[0.2] dark:grayscale"
     >
     <Card class="absolute 
@@ -45,24 +40,25 @@ const props = withDefaults(defineProps<ProductCardProps>(), {
     >
         <CardHeader>
             <CardTitle class="text-3xl">{{ title }}</CardTitle>
-            <TagsInput 
-                :model-value="tags" 
-                class="w-full 
-                bg-transparent 
-                border-none 
-                shadow-none 
-                px-0 
-                gap-2"
-            >
-                <TagsInputItem 
-                    v-for="item in tags" 
-                    :key="item" 
-                    :value="item"
-                    :class="[getTechColor(item), 'h-7 px-1']"
+            <div class="flex w-full flex-wrap gap-2">
+                <Badge
+                    v-for="item in tags"
+                    :key="item"
+                    variant="outline"
+                    class="h-7 gap-2 rounded-full px-3 text-sm [&>svg]:size-4"
                 >
-                    <TagsInputItemText />
-                </TagsInputItem>
-            </TagsInput>
+                    <svg
+                        v-if="techIcons.has(item)"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path :d="techIcons.get(item)" />
+                    </svg>
+                    {{ item }}
+                </Badge>
+            </div>
             </CardHeader>
             <CardFooter>
                 <p>{{description}}</p>

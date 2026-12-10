@@ -7,8 +7,8 @@ export interface ProductCardProps {
   title?: string
   description?: string
   tags?: string[]
-  imageUrl?: string
-  imageAlt?: string
+  imageUrl?: string[]
+  imageAlt?: string[]
 }
 
 export interface ContentProps {
