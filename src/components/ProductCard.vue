@@ -45,13 +45,13 @@
     >
         <CardHeader class="min-h-0 min-w-0 overflow-hidden px-4">
             <CardTitle class="line-clamp-2 break-words text-xl lg:text-3xl">{{ title }}</CardTitle>
-            <div class="flex w-full flex-wrap gap-2 lg:py-4">
-                <Badge
-                    v-for="item in tags"
-                    :key="item"
-                    variant="outline"
-                    class="h-7 gap-2 rounded-full px-3 text-sm [&>svg]:size-4"
-                >
+            <div class="flex w-full flex-wrap content-start gap-1 max-h-[52px] overflow-hidden">
+              <Badge
+                  v-for="item in tags"
+                  :key="item"
+                  variant="outline"
+                  class="h-6 gap-1 rounded-full px-2 text-xs [&>svg]:size-3"
+              >
                     <svg
                         v-if="techIcons.has(item)"
                         viewBox="0 0 24 24"
