@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Skill } from '@/types'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -11,7 +12,7 @@ import {
   siVuedotjs,
 } from 'simple-icons'
 
-const skills = [
+const skills: Skill[] = [
   { name: 'React', path: siReact.path },
   { name: 'Firebase', path: siFirebase.path },
   { name: 'Supabase', path: siSupabase.path },
@@ -49,16 +50,17 @@ const skills = [
 </style>
 
 <template>
-  <div class="min-h-screen bg-gray-100">
-    <header class="bg-white px-8 py-30">
+  <div class="
+  bg-gray-100">
+    <!-- <header class="bg-white px-8 py-30">
       <h1 class="text-xl">About Me</h1>
-    </header>
+    </header> -->
 
         <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
             <div class="md:col-start-1 md:row-start-1">
                 <Avatar class="size-50 rounded-none">
                     <AvatarImage
-                        src="https://github.com/shadcn.png"
+                        src="/ht_icon.jpg"
                         alt="プロフィール画像"
                         class="rounded-none object-cover"
                     />

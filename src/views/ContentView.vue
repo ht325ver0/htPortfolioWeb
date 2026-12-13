@@ -1,5 +1,11 @@
 <script setup lang="ts">
-
+import { computed, ref, watch } from 'vue'
+import type { ContentProps } from '@/types'
+import { products } from '@/data/products'
+import { techIcons } from '@/data/techIcons'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import type { CarouselApi } from '@/components/ui/carousel'
 import {
   Carousel,
   CarouselContent,
@@ -8,101 +14,77 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel'
 
-import { Badge } from '@/components/ui/badge'
-
-import {
-  siReact,
-  siFirebase,
-  siSupabase,
-  siFlutter,
-  siVuedotjs,
-} from 'simple-icons'
-
-import type { CarouselApi } from '@/components/ui/carousel'
-import { watchOnce } from '@vueuse/core'
-import { ref } from 'vue'
-
-interface ContentProps {
-  title?: string
-  description?: string
-  skills?: { name: string; path: string; }[]
-  imageUrls?: string[]
-  imageAlt?: string
-}
-const props = withDefaults(defineProps<ContentProps>(), {
-    title: 'Content Title',
-    description: 'Card Description.............................................................',
-    skills: () => [ 
-        { name: 'React', path: siReact.path },
-        { name: 'Firebase', path: siFirebase.path },
-        { name: 'Supabase', path: siSupabase.path },
-        { name: 'Flutter', path: siFlutter.path },
-        { name: 'Vue', path: siVuedotjs.path },
-    ],
-    imageUrls: () => [
-            'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
-            'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
-            'https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80',
-],
-  imageAlt: 'Product Image',
-})
+const props = defineProps<ContentProps>()
+const product = computed(() => products.find(product => product.slug === props.slug))
 
 const api = ref<CarouselApi>()
 const totalCount = ref(0)
 const current = ref(0)
-function setApi(val: CarouselApi) {
-  api.value = val
+
+function setApi(value: CarouselApi) {
+  api.value = value
 }
-watchOnce(api, (api) => {
-  if (!api)
+
+watch(api, (carouselApi, _previousApi, onCleanup) => {
+  if (!carouselApi)
     return
-  totalCount.value = api.scrollSnapList().length
-  current.value = api.selectedScrollSnap() + 1
-  api.on('select', () => {
-    current.value = api.selectedScrollSnap() + 1
+
+  const updatePagination = () => {
+    totalCount.value = carouselApi.scrollSnapList().length
+    current.value = carouselApi.selectedScrollSnap() + 1
+  }
+
+  updatePagination()
+  carouselApi.on('select', updatePagination)
+  carouselApi.on('reInit', updatePagination)
+
+  onCleanup(() => {
+    carouselApi.off('select', updatePagination)
+    carouselApi.off('reInit', updatePagination)
   })
 })
-
 </script>
 
 <template>
-    <div class="w-full px-4 pb-12 pt-8 sm:px-8 lg:px-12">
+    <div class="mx-auto w-full px-4 pb-2 sm:px-8 lg:px-12">
+    <template v-if="product">
     <header class="pt-16 pb-10 sm:pt-20">
-        <Button type="button" variant="ghost" class="mb-4 gap-2 text-[25px]" @click="$router.back()">
-        <span aria-hidden="true">←</span>
-            Back
+        <Button as-child variant="ghost" class="mb-4 lg:text-[25px]">
+            <RouterLink :to="{ name: 'home' }"> ←　作品一覧へ戻る </RouterLink>
         </Button>
-        <h1 class="content-heading font-semibold">{{ title }}</h1>
+        <h1 class="content-heading font-semibold">{{ product.title }}</h1>
         <div class="mt-6 flex flex-wrap gap-3">
             <Badge
-                v-for="skill in skills"
-                :key="skill.name"
+                v-for="tag in product.tags"
+                :key="tag"
                 variant="outline"
                 class="gap-2 rounded-full px-3 py-1.5 text-sm sm:text-base [&>svg]:size-4 sm:[&>svg]:size-5"
             >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path :d="skill.path" />
+                <svg v-if="techIcons.has(tag)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path :d="techIcons.get(tag)" />
                 </svg>
-                {{ skill.name }}
+                {{ tag }}
             </Badge>
+        </div>
+         <div class="flex w-full flex-wrap gap-2 pt-4">
+            制作時期：{{ product.date }}
         </div>
     </header>
 
-    <main class="mx-auto grid w-full items-start gap-4">
-        <div class="mt-8 w-full">
-        <Carousel :opts="{ loop: true }" class="mx-auto w-full max-w-[320px] sm:max-w-none" @init-api="setApi">
+    <main class="mx-auto grid w-full grid-cols-1 items-start gap-4">
+        <div v-if="product.imageUrl?.length" class="min-w-0 w-full">
+        <Carousel :key="product.slug" :opts="{ loop: true }" class="mx-auto w-full max-w-[320px] sm:max-w-none" @init-api="setApi">
             <CarouselContent>
             <CarouselItem
-            v-for="(imageUrl, index) in imageUrls"
-            :key="index"
-            class="md:basis-1/2 lg:basis-7/10"
-
+                v-for="(imageUrl, index) in product.imageUrl"
+                :key="index"
+                class=" lg:basis-2/3"
             >
-                <div class="h-[400px] overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
+                <div class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
                 <img
                     :src="imageUrl"
-                    :alt="imageAlt"
-                    class="block h-full w-full object-contain"
+                    :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
+                    class="block h-auto h-full w-full object-contain sm:h-full"
                 />
                 </div>
 
@@ -129,12 +111,23 @@ watchOnce(api, (api) => {
         </div>
     </div>
         <p class="mx-auto mt-3 w-full max-w-[320px] break-words text-lg leading-relaxed
-            sm:max-w-none md:w-1/2 lg:w-7/10"
+            sm:max-w-none md:w-1/2 lg:w-7/10 whitespace-pre-line"
         >
-            {{ description }}
+            {{ product.description }}
         </p>
     </main>
+    </template>
+    <main v-else class="mx-auto max-w-xl py-20">
+        <h1 class="content-heading font-semibold">作品が見つかりません</h1>
+        <p class="mt-4">URLを確認するか、作品一覧から選び直してください。</p>
+        <Button as-child class="mt-6">
+            <RouterLink :to="{ name: 'home' }">作品一覧へ戻る</RouterLink>
+        </Button>
+    </main>
     </div>
+    <footer>
+        <div class="h-50"/>
+    </footer>
 </template>
 
 <style scoped>
