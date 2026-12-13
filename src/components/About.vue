@@ -3,6 +3,11 @@ import type { Skill } from '@/types'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import {
+    Collapsible,
+    CollapsibleTrigger,
+    CollapsibleContent,
+} from '@/components/ui/collapsible'
 
 import {
   siReact,
@@ -19,6 +24,11 @@ const skills: Skill[] = [
   { name: 'Flutter', path: siFlutter.path },
   { name: 'Vue', path: siVuedotjs.path },
 ]
+
+import { ref } from 'vue'
+
+
+const moreOpen = ref(false)
 
 
 </script>
@@ -73,7 +83,7 @@ const skills: Skill[] = [
                     <strong class="font-bold">Name:</strong> <span class="font-normal">ht325</span>
                 </p>
                 <p class="mt-2 text-[length:clamp(0.875rem,0.65rem_+_1vw,1.25rem)] text-gray-500">B4 Student</p>
-                <div class="h-30 shrink-0" aria-hidden="true"></div>
+                <div class="h-10 lg:h-30 shrink-0" aria-hidden="true"></div>
                 <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]"> Skils : </p>
                 <div class="flex flex-wrap gap-2">
                     <Badge
@@ -103,9 +113,45 @@ const skills: Skill[] = [
                         <span>GitHub</span>
                     </a>
                 </Button>
-                <div class="h-30 shrink-0" aria-hidden="true"></div>
-            </div>
 
+            </div>
+            <div class="md:col-span-2">
+                <Collapsible v-model:open="moreOpen" class="mx-auto mt-6 max-w-4xl px-6">
+
+                    <CollapsibleContent class="mt-4 pb-8">
+                        <ul class="list-disc space-y-3 pl-6 lg:text-xl">
+                            <li><strong>所属：</strong>法政大学 情報科学部学部4年生</li>
+                                <li>
+                                    <strong>活動</strong>
+                                    <ul class="list-[circle] pl-6">
+                                        <li>計算技術研究会(サークル)
+                                            <ul class="list-[square] pl-6">
+                                                <li>2025年度 サークル会計 </li>
+                                                <li>2025年度 アプリ班班長 </li>
+                                                <li>2025年度 技術連盟副委員長 </li>
+                                            </ul>
+                                        </li>
+                                        <li>塾講師(バイト)
+                                            <ul class="list-[square] pl-6">
+                                                <li>2024~現在　主任講師 </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                            <li><strong>開発分野：</strong>Web・モバイルアプリケーション開発</li>
+                            <li><strong>研究分野：</strong>プログラミング/ソフトウェア工学/双方向変換</li>
+                            <li><strong>研究内容：</strong>合流・循環構造を扱う双方向変換処理系の拡張</li>
+                            <li><strong>進路：</strong>弊大学院情報科学研究科進学予定</li>
+                        </ul>
+                    </CollapsibleContent>
+                                        <CollapsibleTrigger as-child>
+                        <Button variant="ghost" class="mx-auto flex w-fit text-lg">
+                            {{ moreOpen ? 'Less ↑' : 'More ↓' }}
+                        </Button>
+                    </CollapsibleTrigger>
+                </Collapsible>
+            </div>
 
         </main>
   </div>
