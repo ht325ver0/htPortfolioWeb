@@ -6,6 +6,7 @@ export interface Skill {
 export interface ProductCardProps {
   slug: string
   title?: string
+  date? : string
   description?: string
   tags?: string[]
   imageUrl?: string[]

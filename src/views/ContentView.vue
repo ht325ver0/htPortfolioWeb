@@ -46,11 +46,11 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
 </script>
 
 <template>
-    <div class="w-full px-4 pb-12 pt-8 sm:px-8 lg:px-12">
+    <div class="mx-auto w-full px-4 pb-2 sm:px-8 lg:px-12">
     <template v-if="product">
     <header class="pt-16 pb-10 sm:pt-20">
-        <Button as-child variant="ghost" class="mb-4 text-[25px]">
-            <RouterLink :to="{ name: 'home' }">作品一覧へ戻る</RouterLink>
+        <Button as-child variant="ghost" class="mb-4 lg:text-[25px]">
+            <RouterLink :to="{ name: 'home' }"> ←　作品一覧へ戻る </RouterLink>
         </Button>
         <h1 class="content-heading font-semibold">{{ product.title }}</h1>
         <div class="mt-6 flex flex-wrap gap-3">
@@ -66,22 +66,25 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
                 {{ tag }}
             </Badge>
         </div>
+         <div class="flex w-full flex-wrap gap-2 pt-4">
+            制作時期：{{ product.date }}
+        </div>
     </header>
 
     <main class="mx-auto grid w-full grid-cols-1 items-start gap-4">
-        <div v-if="product.imageUrl?.length" class="mt-8 min-w-0 w-full">
+        <div v-if="product.imageUrl?.length" class="min-w-0 w-full">
         <Carousel :key="product.slug" :opts="{ loop: true }" class="mx-auto w-full max-w-[320px] sm:max-w-none" @init-api="setApi">
             <CarouselContent>
             <CarouselItem
                 v-for="(imageUrl, index) in product.imageUrl"
                 :key="index"
-                class="md:basis-1/2 lg:basis-4/5"
+                class=" lg:basis-2/3"
             >
-                <div class="h-[400px] overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
+                <div class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
                 <img
                     :src="imageUrl"
                     :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
-                    class="block h-full w-full object-contain"
+                    class="block h-auto h-full w-full object-contain sm:h-full"
                 />
                 </div>
 
@@ -108,7 +111,7 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
         </div>
     </div>
         <p class="mx-auto mt-3 w-full max-w-[320px] break-words text-lg leading-relaxed
-            sm:max-w-none md:w-1/2 lg:w-7/10"
+            sm:max-w-none md:w-1/2 lg:w-7/10 whitespace-pre-line"
         >
             {{ product.description }}
         </p>
@@ -122,6 +125,9 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
         </Button>
     </main>
     </div>
+    <footer>
+        <div class="h-50"/>
+    </footer>
 </template>
 
 <style scoped>
