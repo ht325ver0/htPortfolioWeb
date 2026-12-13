@@ -1,71 +1,66 @@
 <script setup lang="ts">
-import type { Skill } from '@/types'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import {
-    Collapsible,
-    CollapsibleTrigger,
-    CollapsibleContent,
-} from '@/components/ui/collapsible'
+    import type { Skill } from '@/types'
+    import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+    import { Button } from '@/components/ui/button'
+    import { Badge } from '@/components/ui/badge'
+    import {
+        Collapsible,
+        CollapsibleTrigger,
+        CollapsibleContent,
+    } from '@/components/ui/collapsible'
 
-import {
-  siReact,
-  siFirebase,
-  siSupabase,
-  siFlutter,
-  siVuedotjs,
-} from 'simple-icons'
+    import {
+        siReact,
+        siFirebase,
+        siSupabase,
+        siFlutter,
+        siVuedotjs,
+    } from 'simple-icons'
 
-const skills: Skill[] = [
-  { name: 'React', path: siReact.path },
-  { name: 'Firebase', path: siFirebase.path },
-  { name: 'Supabase', path: siSupabase.path },
-  { name: 'Flutter', path: siFlutter.path },
-  { name: 'Vue', path: siVuedotjs.path },
-]
+    const skills: Skill[] = [
+        { name: 'React', path: siReact.path },
+        { name: 'Firebase', path: siFirebase.path },
+        { name: 'Supabase', path: siSupabase.path },
+        { name: 'Flutter', path: siFlutter.path },
+        { name: 'Vue', path: siVuedotjs.path },
+    ]
 
-import { ref } from 'vue'
-
-
-const moreOpen = ref(false)
+    import { ref } from 'vue'
 
 
-</script>
+    const moreOpen = ref(false)
 
-<style scoped>
-.skill-badge {
-  height: clamp(28px, 21px + 1.85vw, 40px);
-  font-size: clamp(12px, 9px + 0.9vw, 18px);
-  padding-inline: 0.75em;
-}
 
-.skill-badge > svg {
-  width: 1.25em;
-  height: 1.25em;
-}
-.github-button {
-  height: clamp(44px, 30px + 3.4vw, 64px);
-  min-width: clamp(120px, 95px + 6.5vw, 160px);
-  width: fit-content;
-  gap: clamp(8px, 5px + 0.8vw, 12px);
-  font-size: clamp(16px, 11px + 1.3vw, 24px);
-  padding-inline: 0.25em;
-}
+    </script>
 
-.github-button > img {
-  width: clamp(32px, 17px + 3.9vw, 56px);
-  height: auto;
-}
+    <style scoped>
+        .skill-badge {
+        height: clamp(28px, 21px + 1.85vw, 40px);
+        font-size: clamp(12px, 9px + 0.9vw, 18px);
+        padding-inline: 0.75em;
+    }
+
+    .skill-badge > svg {
+        width: 1.25em;
+        height: 1.25em;
+    }
+    .github-button {
+        height: clamp(44px, 30px + 3.4vw, 64px);
+        min-width: clamp(120px, 95px + 6.5vw, 160px);
+        width: fit-content;
+        gap: clamp(8px, 5px + 0.8vw, 12px);
+        font-size: clamp(16px, 11px + 1.3vw, 24px);
+        padding-inline: 0.25em;
+    }
+
+    .github-button > img {
+        width: clamp(32px, 17px + 3.9vw, 56px);
+        height: auto;
+    }
 </style>
 
 <template>
-  <div class="
-  bg-gray-100">
-    <!-- <header class="bg-white px-8 py-30">
-      <h1 class="text-xl">About Me</h1>
-    </header> -->
-
+    <div class="bg-gray-100">
         <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
             <div class="md:col-start-1 md:row-start-1">
                 <Avatar class="size-50 rounded-none">
@@ -97,7 +92,6 @@ const moreOpen = ref(false)
                         {{ skill.name }}
                     </Badge>
                 </div>
-
             </div>
             <div class="md:col-start-1 md:row-start-2">
                 <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
@@ -113,11 +107,9 @@ const moreOpen = ref(false)
                         <span>GitHub</span>
                     </a>
                 </Button>
-
             </div>
             <div class="md:col-span-2">
                 <Collapsible v-model:open="moreOpen" class="mx-auto mt-6 max-w-4xl px-6">
-
                     <CollapsibleContent class="mt-4 pb-8">
                         <ul class="list-disc space-y-3 pl-6 lg:text-xl">
                             <li><strong>所属：</strong>法政大学 情報科学部学部4年生</li>
@@ -138,7 +130,6 @@ const moreOpen = ref(false)
                                         </li>
                                     </ul>
                                 </li>
-
                             <li><strong>開発分野：</strong>Web・モバイルアプリケーション開発</li>
                             <li><strong>研究分野：</strong>プログラミング/ソフトウェア工学/双方向変換</li>
                             <li><strong>研究内容：</strong>合流・循環構造を扱う双方向変換処理系の拡張</li>
@@ -154,5 +145,5 @@ const moreOpen = ref(false)
             </div>
 
         </main>
-  </div>
+    </div>
 </template>

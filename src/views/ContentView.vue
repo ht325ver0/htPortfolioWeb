@@ -1,48 +1,48 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import type { ContentProps } from '@/types'
-import { products } from '@/data/products'
-import { techIcons } from '@/data/techIcons'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import type { CarouselApi } from '@/components/ui/carousel'
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel'
+    import { computed, ref, watch } from 'vue'
+    import type { ContentProps } from '@/types'
+    import { products } from '@/data/products'
+    import { techIcons } from '@/data/techIcons'
+    import { Badge } from '@/components/ui/badge'
+    import { Button } from '@/components/ui/button'
+    import type { CarouselApi } from '@/components/ui/carousel'
+    import {
+        Carousel,
+        CarouselContent,
+        CarouselItem,
+        CarouselNext,
+        CarouselPrevious,
+    } from '@/components/ui/carousel'
 
-const props = defineProps<ContentProps>()
-const product = computed(() => products.find(product => product.slug === props.slug))
+    const props = defineProps<ContentProps>()
+    const product = computed(() => products.find(product => product.slug === props.slug))
 
-const api = ref<CarouselApi>()
-const totalCount = ref(0)
-const current = ref(0)
+    const api = ref<CarouselApi>()
+    const totalCount = ref(0)
+    const current = ref(0)
 
-function setApi(value: CarouselApi) {
-  api.value = value
-}
+    function setApi(value: CarouselApi) {
+        api.value = value
+    }
 
-watch(api, (carouselApi, _previousApi, onCleanup) => {
-  if (!carouselApi)
-    return
+    watch(api, (carouselApi, _previousApi, onCleanup) => {
+        if (!carouselApi)
+            return
 
-  const updatePagination = () => {
-    totalCount.value = carouselApi.scrollSnapList().length
-    current.value = carouselApi.selectedScrollSnap() + 1
-  }
+        const updatePagination = () => {
+            totalCount.value = carouselApi.scrollSnapList().length
+            current.value = carouselApi.selectedScrollSnap() + 1
+        }
 
-  updatePagination()
-  carouselApi.on('select', updatePagination)
-  carouselApi.on('reInit', updatePagination)
+        updatePagination()
+        carouselApi.on('select', updatePagination)
+        carouselApi.on('reInit', updatePagination)
 
-  onCleanup(() => {
-    carouselApi.off('select', updatePagination)
-    carouselApi.off('reInit', updatePagination)
-  })
-})
+        onCleanup(() => {
+            carouselApi.off('select', updatePagination)
+            carouselApi.off('reInit', updatePagination)
+        })
+    })
 </script>
 
 <template>
@@ -66,7 +66,7 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
                 {{ tag }}
             </Badge>
         </div>
-         <div class="flex w-full flex-wrap gap-2 pt-4">
+        <div class="flex w-full flex-wrap gap-2 pt-4">
             制作時期：{{ product.date }}
         </div>
     </header>
@@ -75,20 +75,20 @@ watch(api, (carouselApi, _previousApi, onCleanup) => {
         <div v-if="product.imageUrl?.length" class="min-w-0 w-full">
         <Carousel :key="product.slug" :opts="{ loop: true }" class="mx-auto w-full max-w-[320px] sm:max-w-none" @init-api="setApi">
             <CarouselContent>
-            <CarouselItem
-                v-for="(imageUrl, index) in product.imageUrl"
-                :key="index"
-                class=" lg:basis-2/3"
-            >
-                <div class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
-                <img
-                    :src="imageUrl"
-                    :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
-                    class="block h-auto h-full w-full object-contain sm:h-full"
-                />
-                </div>
+                <CarouselItem
+                    v-for="(imageUrl, index) in product.imageUrl"
+                    :key="index"
+                    class=" lg:basis-2/3"
+                >
+                    <div class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
+                    <img
+                        :src="imageUrl"
+                        :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
+                        class="block h-auto h-full w-full object-contain sm:h-full"
+                    />
+                    </div>
 
-            </CarouselItem>
+                </CarouselItem>
             </CarouselContent>
             <CarouselPrevious class="left-3 size-10" />
             <CarouselNext class="right-3 size-10" />
