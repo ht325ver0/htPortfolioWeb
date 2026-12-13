@@ -50,7 +50,7 @@
                   v-for="item in tags"
                   :key="item"
                   variant="outline"
-                  class="h-6 gap-1 rounded-full px-2 text-xs [&>svg]:size-3"
+                  class="h-6 gap-1 rounded-full px-2 text-xs [&>svg]:size-3 lg:h-7 lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:[&>svg]:size-4"
               >
                     <svg
                         v-if="techIcons.has(item)"

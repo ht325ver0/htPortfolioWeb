@@ -14,6 +14,9 @@ import {
   siVercel,
   siVite,
   siVuedotjs,
+  siDjango,
+  siSqlite,
+  siBootstrap,
 } from 'simple-icons'
 
 export const techIcons = new Map<string, string>([
@@ -34,4 +37,8 @@ export const techIcons = new Map<string, string>([
   ['Vercel', siVercel.path],
   ['Firebase Hosting', siFirebase.path],
   ['Supabase Realtime', siSupabase.path],
+  ['Django', siDjango.path],
+  ['Python', siPython.path],
+  ['SQLite', siSqlite.path],
+  ['Bootstrap', siBootstrap.path],
 ])

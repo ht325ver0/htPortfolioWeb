@@ -28,4 +28,23 @@ export const products: ProductCardProps[] = [
   imageUrl: ['/pianorderimg/pia0.png','/pianorderimg/pia1.png','/pianorderimg/pia2.png','/pianorderimg/pia3.png','/pianorderimg/pia4.png','/pianorderimg/pia5.png','/pianorderimg/pia6.png'],
   imageAlt: ['PianOrderの画面'],
 },
+{
+    slug: 'task-manager',
+    title: 'タスク管理Webアプリ',
+    date: '2026年7月',
+    description: `大学の授業の課題として、個人開発でDjangoを用いたタスク管理Webアプリケーションを開発しました。
+
+    各タスクにはタイトル、メモ、締切、カテゴリー、プロジェクトなどを設定できます。カテゴリーごとにタスクを一覧表示するほか、プロジェクトによる絞り込みや締切順での表示にも対応しています。また、完了したタスクはアーカイブに移動し、必要に応じて未完了の状態に戻すことができます。
+
+    ユーザー認証機能も実装しており、タスクの公開・非公開を設定できます。さらに、django-allauthを使用し、Googleアカウントによるログインにも対応しています。
+
+    バックエンドにはPythonのWebフレームワークであるDjangoを採用し、データベースにはSQLiteを使用しました。フロントエンドにはBootstrapを使用しています。`,
+    tags: ['Django', 'Python', 'SQLite', 'Bootstrap'],
+    imageUrl: [
+        '/taskimg/task0.png','/taskimg/task1.png','/taskimg/task2.png','/taskimg/task3.png','/taskimg/task4.png','/taskimg/task5.png','/taskimg/task6.png','/taskimg/task7.png','/taskimg/task8.png',
+    ],
+    imageAlt: [
+        'タスク管理アプリの画面',
+    ],
+},
 ]
