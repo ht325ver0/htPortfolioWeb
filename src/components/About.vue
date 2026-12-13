@@ -3,6 +3,7 @@
     import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
     import { Button } from '@/components/ui/button'
     import { Badge } from '@/components/ui/badge'
+    import { Minus, Plus } from '@lucide/vue'
     import {
         Collapsible,
         CollapsibleTrigger,
@@ -136,9 +137,14 @@
                             <li><strong>進路：</strong>弊大学院情報科学研究科進学予定</li>
                         </ul>
                     </CollapsibleContent>
-                                        <CollapsibleTrigger as-child>
-                        <Button variant="ghost" class="mx-auto flex w-fit text-lg">
-                            {{ moreOpen ? 'Less ↑' : 'More ↓' }}
+                    <CollapsibleTrigger as-child>
+                        <Button
+                            variant="outline"
+                            size="lg"
+                            class="mx-auto flex h-12 min-w-40 w-fit gap-3 rounded-full border-gray-300 bg-white px-8 text-lg font-semibold text-gray-900 shadow-sm transition-[background-color,color,box-shadow] duration-200 hover:bg-gray-900 hover:text-white hover:shadow-md"
+                        >
+                            <span>{{ moreOpen ? 'Less' : 'More' }}</span>
+                            <component :is="moreOpen ? Minus : Plus" class="size-5" aria-hidden="true" />
                         </Button>
                     </CollapsibleTrigger>
                 </Collapsible>
