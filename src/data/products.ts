@@ -47,4 +47,24 @@ export const products: ProductCardProps[] = [
         'タスク管理アプリの画面',
     ],
 },
+
+{
+    slug: 'chrome-extension',
+    title: 'Command Operation For Chrome',
+    date: '2024年10月',
+    description: `計算技術研究会（K3）で開催されたハッカソンにて、チームで開発したGoogle Chromeの拡張機能です。
+
+ターミナルのような操作感でブラウザを操作することを目的として制作しました。キーボードショートカットでコマンド入力画面を表示し、コマンドを入力することでGmailやGoogle Drive、YouTubeなどのWebサービスにアクセスできます。
+
+また、翻訳したい言語と文章を指定してGoogle翻訳を開く機能や、任意のコマンド名とURLを登録・削除する機能、登録済みのコマンド一覧を表示する機能も実装しました。
+
+開発にはHTML、CSS、JavaScriptおよびChrome Extensions APIを使用しました。`,
+    tags: ['JavaScript', 'HTML', 'CSS', 'Chrome'],
+    imageUrl: [
+        '/extensionimg/ex0.png','/extensionimg/ex1.png','/extensionimg/ex2.png',
+    ],
+    imageAlt: [
+        'Chrome拡張機能のコマンド入力画面',
+    ],
+},
 ]
