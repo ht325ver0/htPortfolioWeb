@@ -10,9 +10,10 @@ export const products: ProductCardProps[] = [
         'レジ画面では、焼き鳥の部位・味・本数を選んで注文を入力します(画像1枚目)。セット割引とお釣りは自動で計算され、会計を確定すると、お客様に渡す番号札の番号が表示されます(画像4枚目)。調理担当の画面では、注文ごとの内容に加え、調理待ちの注文を集計した部位別の本数を確認できます。次にどの部位を何本焼く必要があるかを、ひと目で把握できるようにした点が工夫です(画像5枚目)。\n\n' + 
         '焼き上がった注文を「呼び出し中」に切り替えると、お客様向けのディスプレイに反映されます。ディスプレイでは「調理中」と「お渡し待ち」の番号を分けて表示し、新しく呼び出した番号は一時的に色を変えて見つけやすくしました(画像6枚目)。売上画面では、日付ごとの売上総額、平均客単価、販売本数に加え、部位ごとの販売本数も確認できます(画像7枚目)。\n\n' + 
         'アプリはFlutter（Dart）で開発し、カートや注文一覧の状態管理にはRiverpodを使用しました。注文データはSupabaseに保存し、Supabase Realtimeで注文の追加や状態の変更を各画面に自動で反映しています。Web版はFirebase Hostingで公開しました。',
-    tags: ['Flutter','dart','Supabase'],
+    tags: ['Flutter','Dart','Supabase'],
     imageUrl: ['/posimg/pos0.png','/posimg/pos1.png','/posimg/pos2.png','/posimg/pos3.png','/posimg/pos4.png','/posimg/pos5.png','/posimg/pos6.png'],
     imageAlt: ['レジの画面'],
+    link: ['https://github.com/ht325ver0/k3register']
   },
   {
   slug: 'pianorder',
@@ -27,6 +28,7 @@ export const products: ProductCardProps[] = [
   tags: ['React', 'TypeScript', 'Vite', 'Mantine', 'FastAPI', 'Python', 'Supabase', 'Vercel'],
   imageUrl: ['/pianorderimg/pia0.png','/pianorderimg/pia1.png','/pianorderimg/pia2.png','/pianorderimg/pia3.png','/pianorderimg/pia4.png','/pianorderimg/pia5.png','/pianorderimg/pia6.png'],
   imageAlt: ['PianOrderの画面'],
+  link: ['https://github.com/jino106/pianorder-remaster']
 },
 {
     slug: 'task-manager',
@@ -46,6 +48,7 @@ export const products: ProductCardProps[] = [
     imageAlt: [
         'タスク管理アプリの画面',
     ],
+    link: ['https://github.com/ht325ver0/TaskManagerApplication']
 },
 
 {
@@ -66,5 +69,26 @@ export const products: ProductCardProps[] = [
     imageAlt: [
         'Chrome拡張機能のコマンド入力画面',
     ],
+    link: ['https://github.com/ht325ver0/hackathon_0_charie']
+},
+{
+    slug: 'portfolio',
+    title: '個人ポートフォリオサイト',
+    date: '2026年12月',
+    description: `これまでに個人やチームで開発したアプリケーションや、自身の活動歴、使用経験のある技術などを紹介するために制作したポートフォリオサイトです。
+
+フロントエンドにはVue.jsとTypeScriptを採用し、shadcn-vueとTailwind CSSを用いてUIを実装しました。
+
+作品情報はTypeScriptの型で管理し、作品一覧と詳細ページで共通のデータを利用する構成にしています。また、Vue Routerによる動的ルーティングを利用して作品ごとのURLを設定し、詳細ページでは複数の画像をカルーセル形式で閲覧できるようにしました。
+
+共通部分をコンポーネント化することで、作品の追加やUIの変更を容易にしています。また、パソコンとスマートフォンの両方から閲覧しやすいよう、画面サイズや操作方法に応じたレスポンシブデザインを実装しました。`,
+    tags: ['Vue', 'TypeScript', 'Tailwind', 'Shadcn'],
+    imageUrl: [
+        '/portimg/po0.png','/portimg/po1.png','/portimg/po2.png',
+    ],
+    imageAlt: [
+        'ポートフォリオサイトの画面',
+    ],
+    link: ['https://github.com/ht325ver0/htPortfolioWeb']
 },
 ]

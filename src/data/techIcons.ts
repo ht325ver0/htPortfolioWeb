@@ -17,6 +17,11 @@ import {
   siDjango,
   siSqlite,
   siBootstrap,
+  siJavascript,
+  siHtml5,
+  siCss,
+  siTailscale,
+  siShadcnui
 } from 'simple-icons'
 
 export const techIcons = new Map<string, string>([
@@ -41,4 +46,9 @@ export const techIcons = new Map<string, string>([
   ['Python', siPython.path],
   ['SQLite', siSqlite.path],
   ['Bootstrap', siBootstrap.path],
+  ['JavaScript', siJavascript.path],
+  ['HTML', siHtml5.path],
+  ['CSS', siCss.path],
+  ['Tailwind', siTailwindcss.path],
+  ['Shadcn', siShadcnui.path]
 ])

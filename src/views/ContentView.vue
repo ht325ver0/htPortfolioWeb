@@ -115,6 +115,25 @@
         >
             {{ product.description }}
         </p>
+        <section
+            v-if="product.link?.length"
+            class="mx-auto mt-8 w-full max-w-[320px] sm:max-w-none md:w-1/2 lg:w-7/10"
+            aria-labelledby="work-links-heading"
+        >
+            <h2 id="work-links-heading" class="text-2xl leading-tight text-shadow-lg md:text-[48px]">
+                Links
+            </h2>
+            <ul class="mt-4 list-disc space-y-3 pl-6 text-lg leading-relaxed">
+                <li v-for="url in product.link" :key="url" class="break-words">
+                    <a
+                        :href="url"
+                        class="text-blue-600 underline underline-offset-4 hover:text-blue-800"
+                    >
+                        {{ url }}
+                    </a>
+                </li>
+            </ul>
+        </section>
     </main>
     </template>
     <main v-else class="mx-auto max-w-xl py-20">

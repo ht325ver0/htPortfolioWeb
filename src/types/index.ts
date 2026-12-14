@@ -11,6 +11,7 @@ export interface ProductCardProps {
   tags?: string[]
   imageUrl?: string[]
   imageAlt?: string[]
+  link?: string[]
 }
 
 export interface ContentProps {
