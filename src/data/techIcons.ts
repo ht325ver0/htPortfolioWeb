@@ -20,7 +20,6 @@ import {
   siJavascript,
   siHtml5,
   siCss,
-  siTailscale,
   siShadcnui
 } from 'simple-icons'
 
