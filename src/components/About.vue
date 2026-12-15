@@ -62,9 +62,9 @@
 
 <template>
     <div class="bg-gray-100">
-        <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
+        <main class="mx-auto grid max-w-4xl gap-4 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
             <div class="md:col-start-1 md:row-start-1">
-                <Avatar class="size-50 rounded-none">
+                <Avatar class="size-36 rounded-none">
                 <AvatarImage
                         :src="`${base}ht_icon.jpg`"
                         alt="プロフィール画像"
@@ -75,12 +75,12 @@
                 <div class="h-10 shrink-0" aria-hidden="true"></div>
             </div>
             <div class="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2">
-                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]">
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[32px]">
                     <strong class="font-bold">Name:</strong> <span class="font-normal">ht325</span>
                 </p>
                 <p class="mt-2 text-[length:clamp(0.875rem,0.65rem_+_1vw,1.25rem)] text-gray-500">B4 Student</p>
-                <div class="h-10 lg:h-30 shrink-0" aria-hidden="true"></div>
-                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[48px]"> Skils : </p>
+                <div class="h-10 lg:h-16 shrink-0" aria-hidden="true"></div>
+                <p class="profile-name whitespace-nowrap text-2xl leading-tight text-shadow-lg md:text-[32px]"> Skils : </p>
                 <div class="flex flex-wrap gap-2">
                     <Badge
                         v-for="skill in skills"
