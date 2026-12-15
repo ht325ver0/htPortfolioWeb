@@ -65,8 +65,8 @@
                 </Badge>
             </div>
             </CardHeader>
-            <CardFooter class="min-w-0 shrink-0 px-4 lg:py-10">
-                <p class="line-clamp-2 w-full min-w-0 break-words text-base leading-5 text-sm lg:text-lg" :title="description">
+            <CardFooter class="min-w-0 shrink-0 px-4 lg:py-5">
+                <p class="line-clamp-2 w-full min-w-0 break-words text-base leading-5 text-sm lg:text-lg">
                     {{ description }}
                 </p>
             </CardFooter>
