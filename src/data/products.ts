@@ -23,7 +23,7 @@ export const products: ProductCardProps[] = [
     link: ['https://github.com/ht325ver0/htPortfolioWeb']
 },
   {
-    slug: 'portfolio-site',
+    slug: 'pos',
     title: 'posレジアプリケーション',
     date: '2025年10月',
     description: 
