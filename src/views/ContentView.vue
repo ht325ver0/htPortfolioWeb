@@ -13,6 +13,15 @@
         CarouselNext,
         CarouselPrevious,
     } from '@/components/ui/carousel'
+    import {
+        Dialog,
+        DialogContent,
+        DialogDescription,
+        DialogFooter,
+        DialogHeader,
+        DialogTitle,
+        DialogTrigger,
+    } from '@/components/ui/dialog'
 
     const props = defineProps<ContentProps>()
     const product = computed(() => products.find(product => product.slug === props.slug))
@@ -80,14 +89,24 @@
                     :key="index"
                     class=" lg:basis-2/3"
                 >
-                    <div class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
-                    <img
-                        :src="imageUrl"
-                        :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
-                        class="block h-auto h-full w-full object-contain sm:h-full"
-                    />
-                    </div>
-
+                <Dialog>
+                    <DialogTrigger>
+                        <button type="button" class="h-auto overflow-hidden rounded-xl sm:h-[200px] lg:h-[750px]">
+                            <img
+                                :src="imageUrl"
+                                :alt="product.imageAlt?.[index] ?? product.imageAlt?.[0] ?? product.title ?? ''"
+                                class="block h-auto h-full w-full object-contain sm:h-full"
+                            />
+                        </button>
+                    </DialogTrigger>
+                    <DialogContent class="w-[95vw] max-w-[95vw] sm:max-w-[95vw] p-4">
+                        <img
+                            :src="imageUrl"
+                            :alt="product.imageAlt?.[index] ?? product.title"
+                            class="mx-auto h-auto max-h-[85vh] w-full object-contain"
+                        />
+                    </DialogContent>
+                </Dialog>
                 </CarouselItem>
             </CarouselContent>
             <CarouselPrevious class="left-3 size-10" />
