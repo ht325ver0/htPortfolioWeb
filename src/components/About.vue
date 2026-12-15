@@ -12,25 +12,25 @@
 
     import {
         siReact,
-        siFirebase,
         siSupabase,
         siFlutter,
         siVuedotjs,
+        siDjango,
     } from 'simple-icons'
 
     const skills: Skill[] = [
         { name: 'React', path: siReact.path },
-        { name: 'Firebase', path: siFirebase.path },
-        { name: 'Supabase', path: siSupabase.path },
         { name: 'Flutter', path: siFlutter.path },
+        { name: 'Dajango', path: siDjango.path },
         { name: 'Vue', path: siVuedotjs.path },
+        { name: 'Supabase', path: siSupabase.path },
     ]
 
     import { ref } from 'vue'
 
-
     const moreOpen = ref(false)
 
+    const base = import.meta.env.BASE_URL
 
     </script>
 
@@ -65,8 +65,8 @@
         <main class="mx-auto grid max-w-4xl gap-6 px-6 py-8 md:grid-cols-2 md:gap-x-14 items-start md:grid-rows-[auto_1fr]">
             <div class="md:col-start-1 md:row-start-1">
                 <Avatar class="size-50 rounded-none">
-                    <AvatarImage
-                        src="/ht_icon.jpg"
+                <AvatarImage
+                        :src="`${base}ht_icon.jpg`"
                         alt="プロフィール画像"
                         class="rounded-none object-cover"
                     />
@@ -104,7 +104,7 @@
                     class="github-button mt-4 rounded-full bg-transparent transition-colors duration-150 hover:bg-black/5"
                 >
                     <a href="https://github.com/ht325ver0">
-                        <img src="/github.svg" alt="" class="shrink-0" />
+                        <img :src="`${base}github.svg`" alt="" class="shrink-0" />
                         <span>GitHub</span>
                     </a>
                 </Button>
