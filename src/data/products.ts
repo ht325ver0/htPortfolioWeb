@@ -2,6 +2,26 @@ import type { ProductCardProps } from '@/types'
 const base = import.meta.env.BASE_URL
 
 export const products: ProductCardProps[] = [
+    {
+    slug: 'portfolio',
+    title: '個人ポートフォリオサイト',
+    date: '2026年12月',
+    description: `これまでに個人やチームで開発したアプリケーションや、自身の活動歴、使用経験のある技術などを紹介するために制作したポートフォリオサイトです。
+
+フロントエンドにはVue.jsとTypeScriptを採用し、shadcn-vueとTailwind CSSを用いてUIを実装しました。
+
+作品情報はTypeScriptの型で管理し、作品一覧と詳細ページで共通のデータを利用する構成にしています。また、Vue Routerによる動的ルーティングを利用して作品ごとのURLを設定し、詳細ページでは複数の画像をカルーセル形式で閲覧できるようにしました。
+
+共通部分をコンポーネント化することで、作品の追加やUIの変更を容易にしています。また、パソコンとスマートフォンの両方から閲覧しやすいよう、画面サイズや操作方法に応じたレスポンシブデザインを実装しました。`,
+    tags: ['Vue', 'TypeScript', 'Tailwind', 'Shadcn'],
+    imageUrl: [
+        `${base}portimg/po0.png`,`${base}portimg/po1.png`,`${base}portimg/po2.png`,
+    ],
+    imageAlt: [
+        'ポートフォリオサイトの画面',
+    ],
+    link: ['https://github.com/ht325ver0/htPortfolioWeb']
+},
   {
     slug: 'portfolio-site',
     title: 'posレジアプリケーション',
@@ -44,7 +64,7 @@ export const products: ProductCardProps[] = [
     バックエンドにはPythonのWebフレームワークであるDjangoを採用し、データベースにはSQLiteを使用しました。フロントエンドにはBootstrapを使用しています。`,
     tags: ['Django', 'Python', 'SQLite', 'Bootstrap'],
     imageUrl: [
-        `${base}taskimg/task0.png`,`${base}taskimg/task1.png`,`${base}taskimg/task2.png`,`${base}taskimg/task3.png`,`${base}taskimg/task4.png`,`${base}taskimg/task5.png`,`${base}taskimg/task6.png`,`${base}taskimg/task7.png`,`${base}taskimg/task8.pn`,
+        `${base}taskimg/task0.png`,`${base}taskimg/task1.png`,`${base}taskimg/task2.png`,`${base}taskimg/task3.png`,`${base}taskimg/task4.png`,`${base}taskimg/task5.png`,`${base}taskimg/task6.png`,`${base}taskimg/task7.png`,`${base}taskimg/task8.png`,
     ],
     imageAlt: [
         'タスク管理アプリの画面',
@@ -72,24 +92,5 @@ export const products: ProductCardProps[] = [
     ],
     link: ['https://github.com/ht325ver0/hackathon_0_charie']
 },
-{
-    slug: 'portfolio',
-    title: '個人ポートフォリオサイト',
-    date: '2026年12月',
-    description: `これまでに個人やチームで開発したアプリケーションや、自身の活動歴、使用経験のある技術などを紹介するために制作したポートフォリオサイトです。
 
-フロントエンドにはVue.jsとTypeScriptを採用し、shadcn-vueとTailwind CSSを用いてUIを実装しました。
-
-作品情報はTypeScriptの型で管理し、作品一覧と詳細ページで共通のデータを利用する構成にしています。また、Vue Routerによる動的ルーティングを利用して作品ごとのURLを設定し、詳細ページでは複数の画像をカルーセル形式で閲覧できるようにしました。
-
-共通部分をコンポーネント化することで、作品の追加やUIの変更を容易にしています。また、パソコンとスマートフォンの両方から閲覧しやすいよう、画面サイズや操作方法に応じたレスポンシブデザインを実装しました。`,
-    tags: ['Vue', 'TypeScript', 'Tailwind', 'Shadcn'],
-    imageUrl: [
-        `${base}portimg/po0.png`,`${base}portimg/po1.png`,`${base}portimg/po2.png`,
-    ],
-    imageAlt: [
-        'ポートフォリオサイトの画面',
-    ],
-    link: ['https://github.com/ht325ver0/htPortfolioWeb']
-},
 ]
